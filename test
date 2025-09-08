@@ -1,0 +1,81 @@
+package oops.test;
+abstract public class customer {
+    String ID;
+    int fare;
+    customer(String ID, int fare) {
+        this.ID = ID;
+        this.fare = fare;
+    }
+    void show() {
+        System.out.println("ID: " + ID);
+        System.out.println("fare: " + fare);
+    }
+    abstract void check();
+}
+interface cab {
+    void bookcab();
+}
+interface train{
+    void booktrain();
+}
+interface bus {
+    void bookbus();
+}
+
+class cabcustomer extends customer implements cab{
+    cabcustomer(String ID , int fare) {
+        super(ID , fare);
+    }
+    @Override
+    void check() {
+        System.out.println(ID + "cancelled");
+    }
+    @Override
+    public void bookcab() {
+        System.out.println("bookbus");
+    }
+
+}
+class traincustomer extends customer implements train{
+    traincustomer(String ID , int fare) {
+        super(ID , fare);
+    }
+    @Override
+    void check() {
+        System.out.println(ID + "cancelled");
+    }
+    @Override
+    public void booktrain() {
+        System.out.println("booktrain");
+    }
+
+}
+class buscustomer extends customer implements bus{
+    buscustomer(String ID , int fare) {
+        super(ID , fare);
+    }
+    @Override
+    void check() {
+        System.out.println(ID+"cancelled");
+    }
+    @Override
+    public void bookbus() {
+        System.out.println("bookbus");
+    }
+
+}
+public class customer {
+    public static void main(String[] args) {
+        cabcustomer c1 = new cabcustomer("CAB101", 500);
+        traincustomer t1 = new traincustomer("TRN202", 1200);
+        buscustomer b1 = new buscustomer("BUS303", 200);
+
+        c1.show(); c1.check();
+        t1.show(); t1.check();
+        b1.show(); b1.check();
+
+        c1.bookcab();
+        t1.booktrain();
+        b1.bookbus();
+    }
+}
